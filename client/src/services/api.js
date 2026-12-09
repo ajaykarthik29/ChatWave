@@ -1,13 +1,13 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5002/api",
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5002/api",
   headers: {
     "Content-Type": "application/json"
   }
 });
 
-// Attach the latest JWT to every API request
+// Attach JWT automatically
 API.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("chatwaveToken");
